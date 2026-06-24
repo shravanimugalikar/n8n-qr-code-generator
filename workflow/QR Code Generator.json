@@ -1,0 +1,91 @@
+{
+  "name": "QR Code Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "generate-qr",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "d2a47721-44de-47aa-99a5-4e341441136c",
+      "name": "Receive QR Request",
+      "webhookId": "1d5e6fbc-b4bd-4fa0-b0d2-ec906409b35f"
+    },
+    {
+      "parameters": {
+        "url": "={{ \"https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=\" + encodeURIComponent($json.body.text) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -64,
+        -16
+      ],
+      "id": "3a9d39f2-3dd9-4217-af7d-cd66fc95c8b9",
+      "name": "Generate QR Code Image"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "responseDataSource": "set",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        144,
+        -16
+      ],
+      "id": "9d3365e4-3fa3-422e-a45d-e3ee8f7bcf83",
+      "name": "Return QR Code"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Receive QR Request": {
+      "main": [
+        [
+          {
+            "node": "Generate QR Code Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate QR Code Image": {
+      "main": [
+        [
+          {
+            "node": "Return QR Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "nodeGroups": [],
+  "id": "8gXeLWZw7bs9jivF",
+  "tags": []
+}
